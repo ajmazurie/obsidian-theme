@@ -13,17 +13,9 @@ mark
   border-radius: 5px
   font-weight: 500
 
-// italicized highlights are green
-span.cm-highlight.cm-em, em > mark
-  --highlight-border-color: var(--color-green)
-  --highlight-background: color-mix(in oklch, var(--color-green) 20%, transparent)
-  font-style: normal
-
-// bolded highlights are red
-span.cm-highlight.cm-strong, strong > mark
-  --highlight-border-color: var(--color-red)
-  --highlight-background: color-mix(in oklch, var(--color-red) 20%, transparent)
-  font-style: normal
+@each $color in "red", "orange", "yellow", "green", "blue", "purple"
+  mark[data-highlight="#{$color}"]
+    --highlight-border-color: var(--color-#{$color})
 
 // highlights in rendered headers
 .markdown-rendered
