@@ -1,4 +1,6 @@
 
+@use "theme" as *
+
 =header($levels...)
   @each $level in $levels
     .markdown-preview-view h#{$level},
