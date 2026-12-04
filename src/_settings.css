@@ -11,7 +11,10 @@ settings:
     default: none
     options:
       - theme-accent-red
+      - theme-accent-orange
+      - theme-accent-lime
       - theme-accent-green
       - theme-accent-blue
       - theme-accent-purple
+      - theme-accent-magenta
 */
