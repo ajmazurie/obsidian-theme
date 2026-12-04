@@ -2,7 +2,7 @@
 .PHONY: build
 build: target/obsidian.css
 
-target/obsidian.css: obsidian.sass _settings.css $(wildcard _*.sass)
+target/obsidian.css: src/obsidian.sass src/_settings.css $(wildcard src/_*.sass)
 	@sass --no-source-map $< $@
 
 .PHONY: clean
