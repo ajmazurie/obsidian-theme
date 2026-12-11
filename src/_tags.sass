@@ -1,10 +1,32 @@
 @use "theme" as *
 
 a.tag
+  display: inline-block
   background-color: var(--accent-color-alpha_5)
+  background-clip: padding-box
   border: 1px solid var(--accent-color-alpha_25)
-  border-radius: 5px
-  padding: 3px 6px 3px 6px
+  border-radius: 999px
+  corner-shape: round
+  text-box-trim: trim-both
+  text-box-edge: cap alphabetic
+  padding: 5px 10px 6px 10px
+  line-height: 1
   text-decoration: none
   color: var(--accent-color-black_50)
   font-size: font_size(0.9)
+
+  &:hover
+    background-color: color-mix(in oklch, var(--accent-color-alpha_25) 60%, transparent)
+    border: 1px solid var(--accent-color-alpha_25)
+    color: var(--accent-color-black_50)
+    text-decoration: none
+
+.markdown-source-view
+  .cm-hashtag,
+  .cm-hashtag.cm-hashtag-begin,
+  .cm-hashtag.cm-hashtag-end
+    background-color: transparent
+    border: none
+    border-radius: 0
+    padding: 0
+    color: var(--text-accent)
