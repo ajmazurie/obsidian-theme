@@ -1,0 +1,158 @@
+// Vertical spine timeline callout (`> [!timeline]`)
+//
+// Syntax (markup sits on the date while every date renders identically):
+//   - ==Dec 18== **Title**        singled-out key date (large accent dot)
+//   - Dec 25 **Title**            regular upcoming date (slate dot)
+//   - ~~Dec 4~~ **Title**         completed date (opaque soft muted dot)
+//   - *Dec 21–Jan 1* **Break**    break / interval (hollow ring dot)
+//     - Description text styled as normal body text.
+
+.markdown-rendered .callout[data-callout="timeline"],
+.markdown-rendered .callout[data-callout="timeline"]:not([data-callout-metadata~="title"])
+  background-color: transparent
+  border: none
+  padding: 4px 0
+  margin: 0.75rem 0
+
+.markdown-rendered .callout[data-callout="timeline"]
+  &:not([data-callout-metadata~="title"]) > .callout-title
+    display: none
+
+  > .callout-content
+    padding: 0
+
+    > ul
+      --tl-date-width: 7.2rem
+      --tl-spine-x: 8.2rem
+      list-style: none
+      margin: 0
+      padding: 0.2rem 0 0.5rem 0
+      padding-inline-start: 0
+      position: relative
+
+      // Vertical time-vector bar
+      &::before
+        content: ""
+        position: absolute
+        left: var(--tl-spine-x)
+        top: 0.45em
+        bottom: 0.25rem
+        width: 2.5px
+        border-radius: 2px
+        background: linear-gradient(to bottom, color-mix(in oklch, var(--text-muted) 35%, transparent) 0%, color-mix(in oklch, var(--text-muted) 25%, transparent) 88%, color-mix(in oklch, var(--text-muted) 10%, transparent) 100%)
+
+      // Milestone row: date fills col 1; **Title** & nested ul fill col 2
+      > li
+        display: grid
+        grid-template-columns: var(--tl-date-width) 1fr
+        column-gap: 2.15rem
+        align-items: baseline
+        position: relative
+        margin: 0
+        margin-inline-start: 0
+        padding: 0 0 1.25rem 0
+        text-indent: 0
+        list-style: none
+        // Inherited by plain-text dates in column 1
+        text-align: right
+        font-size: 0.9em
+        font-weight: 600
+        color: var(--text-muted)
+
+        &:last-child
+          padding-bottom: 0.35rem
+
+        > .list-bullet,
+        > .list-collapse-indicator,
+        > ul::before
+          display: none !important
+
+        // Default dot (plain-text date: regular upcoming milestone)
+        &::before
+          content: ""
+          position: absolute
+          left: calc(var(--tl-spine-x) - 4.75px)
+          top: 0.38em
+          width: 12px
+          height: 12px
+          box-sizing: border-box
+          border-radius: 50%
+          background-color: var(--text-faint)
+          box-shadow: 0 0 0 3.5px var(--background-primary)
+          z-index: 1
+
+        // Singled-out key date (==Date==): large theme accent dot
+        &:has(> mark)::before
+          left: calc(var(--tl-spine-x) - 5.75px)
+          top: 0.32em
+          width: 14px
+          height: 14px
+          background-color: var(--interactive-accent)
+
+        // Completed milestone (~~Date~~): opaque soft muted dot
+        &:has(> del)::before
+          background-color: color-mix(in oklch, var(--text-faint) 50%, var(--background-primary))
+
+        // Break / interval (*Date*): hollow ring dot
+        &:has(> em)::before
+          background-color: var(--background-primary)
+          border: 2px solid var(--text-faint)
+
+        // Left column: date wrappers render identically to plain-text dates
+        > mark,
+        > del,
+        > em
+          grid-column: 1
+          grid-row: 1
+          text-align: right
+          font-size: 1em
+          font-weight: 600
+          font-style: normal
+          text-decoration: none
+          color: var(--text-muted)
+          background: transparent
+          border: none
+          padding: 0
+          border-radius: 0
+          white-space: nowrap
+
+        // Right column: milestone title (always **Title**)
+        > strong
+          grid-column: 2
+          grid-row: 1
+          text-align: left
+          font-size: var(--font-text-size)
+          font-weight: 650
+          color: var(--text-normal)
+          line-height: 1.35
+
+        &:has(> del) > strong,
+        &:has(> em) > strong
+          font-weight: 550
+          color: var(--text-muted)
+
+        // Right column: nested description items styled as normal body text
+        > ul
+          grid-column: 2
+          grid-row: 2
+          list-style: none
+          margin: 0.25rem 0 0 0
+          padding: 0
+          padding-inline-start: 0
+          text-align: left
+          font-size: var(--font-text-size)
+          font-weight: normal
+
+          > li
+            list-style: none
+            margin: 0.2rem 0 0 0
+            padding: 0
+            font-size: 1em
+            line-height: var(--line-height-normal)
+            color: var(--text-normal)
+
+            &:first-child
+              margin-top: 0
+
+            > .list-bullet
+              display: none !important
