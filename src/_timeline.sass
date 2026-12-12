@@ -22,8 +22,10 @@
     padding: 0
 
     > ul
-      --tl-date-width: 7.2rem
-      --tl-spine-x: 8.2rem
+      --tl-spine-offset: -1.15rem
+      display: grid
+      grid-template-columns: max-content minmax(0, 1fr)
+      column-gap: 2.15rem
       list-style: none
       margin: 0
       padding: 0.2rem 0 0.5rem 0
@@ -34,7 +36,8 @@
       &::before
         content: ""
         position: absolute
-        left: var(--tl-spine-x)
+        grid-column: 2
+        left: var(--tl-spine-offset)
         top: 0.45em
         bottom: 0.25rem
         width: 2.5px
@@ -43,9 +46,9 @@
 
       // Milestone row: date fills col 1; **Title** & nested ul fill col 2
       > li
+        grid-column: 1 / -1
         display: grid
-        grid-template-columns: var(--tl-date-width) 1fr
-        column-gap: 2.15rem
+        grid-template-columns: subgrid
         align-items: baseline
         position: relative
         margin: 0
@@ -64,14 +67,16 @@
 
         > .list-bullet,
         > .list-collapse-indicator,
-        > ul::before
+        ul::before,
+        ol::before
           display: none !important
 
         // Default dot (plain-text date: regular upcoming milestone)
         &::before
           content: ""
           position: absolute
-          left: calc(var(--tl-spine-x) - 4.75px)
+          grid-column: 2
+          left: calc(var(--tl-spine-offset) - 4.75px)
           top: 0.38em
           width: 12px
           height: 12px
@@ -83,7 +88,7 @@
 
         // Singled-out key date (==Date==): large theme accent dot
         &:has(> mark)::before
-          left: calc(var(--tl-spine-x) - 5.75px)
+          left: calc(var(--tl-spine-offset) - 5.75px)
           top: 0.32em
           width: 14px
           height: 14px
