@@ -7,12 +7,16 @@ $background-color: rgb(249, 247, 243)
 
 $accent-color-default: #000
 $accent-color-bases: (
-  "green": rgb(54, 145, 132),
   "blue": rgb(0, 99, 177),
+  "forest": rgb(43, 118, 68),
+  "green": rgb(54, 145, 132),
+  "indigo": rgb(76, 82, 168),
   "magenta": rgb(174, 61, 159),
-  "terracotta": rgb(176, 70, 40),
   "ochre": rgb(168, 108, 20),
-  "plum": rgb(138, 44, 118))
+  "plum": rgb(138, 44, 118),
+  "sage": rgb(88, 126, 95),
+  "slate": rgb(78, 102, 122),
+  "terracotta": rgb(176, 70, 40))
 $accent-color-steps: 5, 25, 50, 75
 
 .theme-light
@@ -61,43 +65,6 @@ $accent-color-steps: 5, 25, 50, 75
   .workspace-tab-header-status-icon,
   .workspace-tab-header-inner-icon
     color: var(--accent-color-black_75)
-
-  // Workiva brand theme (does not derive from $accent-color-bases)
-  &.theme-accent-zesty-neue
-    --background-primary: #FEFCF9
-    --background-secondary: #FEFCF9
-    --background-secondary-alt: #FEFCF9
-    --text-normal: #333333
-    --text-muted: #666666
-
-    --interactive-accent: #66CC66
-    --interactive-accent-hover: #3F9F3F
-    --text-on-accent: #333333
-
-    --text-accent: #0074E8
-    --text-accent-hover: #0058AF
-
-    --titlebar-background: #C0F3A7
-    --titlebar-background-focused: #66CC66
-
-    --tab-outline-color: #3F9F3F
-    --tab-text-color: #333333
-    --tab-text-color-active: #333333
-    --tab-text-color-focused: #104810
-
-    --icon-color: #333333
-    --icon-color-hover: #104810
-    --icon-color-active: #104810
-    --icon-color-focused: #104810
-
-    --divider-color: #D8D8D8
-    --hr-color: #66CC66
-
-    --accent-color-alpha_5: rgba(102, 204, 102, 0.12)
-    --accent-color-alpha_25: rgba(63, 159, 63, 0.35)
-    --accent-color-alpha_50: #66CC66
-    --accent-color-black_50: #104810
-    --accent-color-black_75: #333333
 
 @function font_size($factor)
   @return calc(var(--font-text-size) * $factor)

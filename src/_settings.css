@@ -10,11 +10,14 @@ settings:
     allowEmpty: true
     default: none
     options:
-      - theme-accent-green
       - theme-accent-blue
+      - theme-accent-forest
+      - theme-accent-green
+      - theme-accent-indigo
       - theme-accent-magenta
-      - theme-accent-terracotta
       - theme-accent-ochre
       - theme-accent-plum
-      - theme-accent-zesty-neue
+      - theme-accent-sage
+      - theme-accent-slate
+      - theme-accent-terracotta
 */
