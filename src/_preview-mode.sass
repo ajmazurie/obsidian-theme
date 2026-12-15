@@ -13,3 +13,27 @@
   text-wrap: nowrap
   border: 1px solid var(--accent-color-alpha_25)
   border-radius: 0
+
+.markdown-rendered blockquote
+  border-inline-start: none
+  background-color: color-mix(in oklch, var(--interactive-accent) 1.5%, transparent)
+  border-radius: 6px
+  padding: 0.75em 1.1em 0.75em 2.25em
+  margin-inline: 0
+  position: relative
+
+  p:first-child
+    margin-top: 0
+
+  p:last-child
+    margin-bottom: 0
+
+  &::before
+    content: "“"
+    position: absolute
+    left: 0.15em
+    top: 0.15em
+    font-family: Georgia, serif
+    font-size: 3em
+    line-height: 1
+    color: var(--accent-color-alpha_25)
