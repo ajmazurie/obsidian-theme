@@ -5,24 +5,18 @@ span.cm-formatting-highlight
   font-weight: normal !important
 
 // highlights in preview mode
-mark
-  --highlight-border-color: var(--color-yellow)
-  padding-left: 5px
-  padding-right: 5px
-  border: 1px solid color-mix(in oklch, var(--highlight-border-color) 90%, transparent)
-  border-radius: 5px
-  font-weight: 500
-
-@each $color in "red", "orange", "yellow", "green", "blue", "purple"
-  mark[data-highlight="#{$color}"]
-    --highlight-border-color: var(--color-#{$color})
+.markdown-rendered mark
+  padding: 0.12em 0
+  box-shadow: 0.35em 0 0.2em -0.1em var(--highlight-background), -0.35em 0 0.2em -0.1em var(--highlight-background)
+  -webkit-box-decoration-break: clone
+  box-decoration-break: clone
 
 // highlights in rendered headers
 .markdown-rendered
   h1, h2, h3, h4, h5, h6
     mark
       padding: 0 5px 0 0
-      border: none
+      box-shadow: none
       font-weight: normal
       color: var(--accent-color-black_50)
       --highlight-background: var(--background-primary)
