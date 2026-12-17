@@ -4,15 +4,12 @@
 .markdown-source-view .cm-scroller
   padding-top: 20px !important
 
-// simplify line spacing
+// simplify line spacing and use the monospace font throughout edit mode
 .markdown-source-view *
   margin-top: 0 !important
   margin-bottom: 0 !important
   padding-top: 0 !important
   padding-bottom: 0 !important
-
-// ensure our monospace font is used everywhere while in edit mode
-.markdown-source-view *
   font-family: var(--font-monospace)
   font-size: font_size($monospace-size-factor)
 
