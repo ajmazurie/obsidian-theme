@@ -1,10 +1,9 @@
 @use "theme" as *
 
+// Custom callouts (`card`, `red`, `orange`, `green`, `cyan`, `blue`, `purple`)
+// with metadata modifiers `left`, `center`, `right`, `title`, `no-title`, and `no-icon`.
 // See https://help.obsidian.md/callouts
 // See https://lucide.dev/icons/
-
-body
-  --callout-padding: 12px
 
 div.callout-content
   & > *
@@ -15,46 +14,61 @@ div.callout-content
     background-color: transparent
 
 .callout
-  border-radius: 5px
-  border-width: 2px
+  border-radius: 6px
+  border-width: 1px
 
-  background-color: color-mix(in oklch, var(--callout-color) 10%, transparent)
-  border-color: color-mix(in oklch, var(--callout-color) 30%, transparent)
+  background-color: color-mix(in oklch, var(--callout-color) 4%, transparent)
+  border-color: color-mix(in oklch, var(--callout-color) 20%, transparent)
 
-  // centered
-  &:is([data-callout-metadata~="center"])
+  // alignment
+  &[data-callout-metadata~="center"]
     margin-left: 5%
     margin-right: 5%
 
-  &:is([data-callout-metadata~="right"])
+  &[data-callout-metadata~="right"]
     margin-left: 10%
     margin-right: 0
 
-  &:is([data-callout-metadata~="left"])
+  &[data-callout-metadata~="left"]
     margin-left: 0
     margin-right: 10%
 
-  // with an emphasized title
-  &:is([data-callout-metadata~="title"])
-    padding: 0
+  // with an eyebrow title
+  &[data-callout-metadata~="title"]
+    padding: 8px 12px
 
     .callout-title
-      background-color: color-mix(in oklch, var(--callout-color) 10%, transparent)
-      border-top-left-radius: 5px
-      border-top-right-radius: 5px
+      align-items: center
+      margin-bottom: 4px
+      // fallback for built-in Obsidian callouts where --callout-color is an RGB triplet
+      color: var(--text-muted)
+      color: color-mix(in oklch, var(--callout-color) 40%, var(--text-normal))
+
+    &.is-collapsed .callout-title
+      margin-bottom: 0
 
     .callout-icon
       display: none
 
     .callout-title-inner
-      color: var(--text-normal)
-      font-weight: 500
-      font-size: font_size(1.05)
-      margin: 2px 0 2px 10px
+      font-weight: 600
+      font-size: font_size(0.76)
+      text-transform: uppercase
+      letter-spacing: 0.06em
+
+    .callout-fold
+      margin-left: auto
+      padding-inline-end: 0
+      color: inherit
 
     .callout-content
-      padding-left: 10px
-      padding-right: 10px
+      padding: 0
+
+      & > :first-child
+        margin-block-start: 0
+
+      & > :last-child
+        margin-block-end: 0
 
   // with a normal title
   &:not([data-callout-metadata~="title"])
@@ -69,44 +83,24 @@ div.callout-content
       margin-left: 2px
 
   // without a title
-  &:is([data-callout-metadata~="no-title"])
-    padding: 5px 10px 5px 10px
+  &[data-callout-metadata~="no-title"]
+    padding: 5px 10px
 
     .callout-title
       display: none
 
   // without an icon
-  &:is([data-callout-metadata~="no-icon"])
+  &[data-callout-metadata~="no-icon"]
     .callout-icon
       display: none
 
 .callout[data-callout="card"]
-  background-color: var(--accent-color-alpha_5)
-  border-color: var(--accent-color-alpha_5)
+  --callout-color: var(--accent-color)
 
   .callout-icon
     display: none
 
-.callout[data-callout="red"]
-  --callout-color: var(--color-red)
-  --callout-icon: lucide-arrow-right
-
-.callout[data-callout="orange"]
-  --callout-color: var(--color-orange)
-  --callout-icon: lucide-arrow-right
-
-.callout[data-callout="green"]
-  --callout-color: var(--color-green)
-  --callout-icon: lucide-arrow-right
-
-.callout[data-callout="cyan"]
-  --callout-color: var(--color-cyan)
-  --callout-icon: lucide-arrow-right
-
-.callout[data-callout="blue"]
-  --callout-color: var(--color-blue)
-  --callout-icon: lucide-arrow-right
-
-.callout[data-callout="purple"]
-  --callout-color: var(--color-purple)
-  --callout-icon: lucide-arrow-right
+@each $color in "red", "orange", "green", "cyan", "blue", "purple"
+  .callout[data-callout="#{$color}"]
+    --callout-color: var(--color-#{$color})
+    --callout-icon: lucide-arrow-right
